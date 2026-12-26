@@ -27,6 +27,10 @@
 3. MCP-серверы — по инструкции в [`zamboga/git_docs/docs/mcp/README.md`](https://github.com/zamboga/git_docs/blob/main/docs/mcp/README.md)
    (реестр, промты, конфиги, секреты; см. «MCP-серверы» ниже).
 
+## План развития и ресёрч
+
+- [`workflow/fork_roadmap_2026_12_26/`](workflow/fork_roadmap_2026_12_26/) — папка задачи: контекст (`01_context/`), план (`02_plan/`), отчёты проверок (`reports/`), итог (`04_result/`).
+
 ## Что изменено в форке
 
 - Тройная стоимость ₽ → $ → ¥ во всех точках: чат, заголовок задачи, usage, профиль, баланс, Kilo Pass, `kilo stats`, TUI.
