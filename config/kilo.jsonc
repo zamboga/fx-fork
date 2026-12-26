@@ -1,0 +1,315 @@
+// Kilo Code — общий конфиг: %USERPROFILE%\.config\kilo\kilo.jsonc  (JSONC, комментарии допустимы)
+// Шаблон из форка local/fx-usd-rub-cny. Скопируйте файл в %USERPROFILE%\.config\kilo\kilo.jsonc
+// и замените плейсхолдеры YOUR_* своими значениями.
+// "~" = %USERPROFILE% (Windows). Секреты (API-ключи) сюда не коммитить.
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "instructions": [],
+  // Дополнительные каталоги навыков (поддерживается "~/" = %USERPROFILE%; можно указать каталоги проекта)
+  "skills": {
+    "paths": [
+      "~/.agents/skills"
+    ]
+  },
+  "auto_collapse_reasoning": false,
+  "terminal_command_display": "collapsed",
+  // Разрешения инструментов. Внешние каталоги — через "~/" или пути проекта.
+  // Разрешения для инструментов MCP (например power-bi-modeling_*) — см. раздел «MCP-серверы» в README.
+  "permission": {
+    "bash": {
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "less *": "allow",
+      "ls *": "allow",
+      "tree *": "allow",
+      "pwd *": "allow",
+      "echo *": "allow",
+      "wc *": "allow",
+      "which *": "allow",
+      "type *": "allow",
+      "file *": "allow",
+      "diff *": "allow",
+      "du *": "allow",
+      "df *": "allow",
+      "date *": "allow",
+      "uname *": "allow",
+      "whoami *": "allow",
+      "printenv *": "allow",
+      "man *": "allow",
+      "grep *": "allow",
+      "rg *": "allow",
+      "ag *": "allow",
+      "uniq *": "allow",
+      "cut *": "allow",
+      "tr *": "allow",
+      "jq *": "allow",
+      "*>*": "ask",
+      "git status *": "allow",
+      "git diff *": "allow",
+      "git log *": "allow",
+      "Select-String *": "allow",
+      "Select-Object *": "allow",
+      "Format-Table *": "allow",
+      "Measure-Object *": "allow",
+      "git show *": "allow",
+      "Get-Content *": "allow",
+      "Get-Process *": "allow",
+      "Where-Object *": "allow",
+      "ForEach-Object *": "allow",
+      "Sort-Object *": "allow",
+      "Set-Content *": "allow",
+      "Compare-Object *": "allow",
+      "Group-Object *": "allow",
+      "find *": "allow",
+      "dir *": "allow",
+      "git rev-parse *": "allow",
+      "findstr *": "allow",
+      "New-Item *": "allow",
+      "Get-ChildItem *": "allow",
+      "git for-each-ref *": "allow",
+      "refname:short *": "allow",
+      "Out-String *": "allow",
+      "Write-Output *": "allow",
+      "git ls-files *": "allow",
+      "test *": "allow",
+      "Out-Null *": "allow",
+      "Get-Host *": "allow",
+      "Get-Command *": "allow",
+      "Get-Item *": "allow",
+      "Out-File *": "allow",
+      "ConvertFrom-Json *": "allow",
+      "Split-Path *": "allow",
+      "Count-Literals *": "allow",
+      "Copy-Item *": "allow",
+      "CountVals *": "allow",
+      "2>/dev/null *": "allow",
+      "Write-Host *": "allow",
+      "Join-Path *": "allow",
+      "Test-Path *": "allow",
+      "git -C *": "allow",
+      "git ls-tree *": "allow",
+      "Format-List *": "allow",
+      "Select *": "allow",
+      "git branch -a *": "allow",
+      "Get-Date *": "allow",
+      "git commit *": "allow",
+      "git check-ignore *": "allow",
+      "sqlite3 *": "allow",
+      "sqlite3.exe *": "allow",
+      "node *": "allow",
+      ".agents/skills/powerbi-table-descriptions *": "allow",
+      "Resolve-Path *": "allow",
+      "Import-Csv *": "allow"
+    },
+    "question": "allow",
+    "codesearch": "allow",
+    "external_directory": {
+      "~/.config/kilo/*": "allow",
+      "~/.vscode/*": "allow",
+      "~/.cline/data/settings/*": "allow",
+      "~/AppData/Roaming/Code/User/*": "allow"
+    },
+    "edit": {
+      "*": "allow"
+    }
+  },
+  // TODO(MCP): заглушка — заполнить по разделу «MCP-серверы» в fx-fork/README.md.
+  // Пример локального сервера (раскомментируйте и подставьте свои значения):
+  // "mcp": {
+  //   "<server-name>": {
+  //     "type": "local",
+  //     "command": ["npx", "-y", "<npm-package>"],
+  //     "environment": {},
+  //     "enabled": true
+  //   }
+  // },
+  "web_search": true,
+  "mcp_tool_display": "collapsed",
+  "code_edit_display": "collapsed",
+  "experimental": {
+    "continue_loop_on_deny": false,
+    "openTelemetry": true,
+    "batch_tool": true,
+    "code_mode": true
+  },
+  "compaction": {
+    "auto": false,
+    "threshold_percent": 80
+  },
+  "snapshot": true,
+  "retention": {
+    "enabled": true,
+    "maxAgeDays": 365
+  },
+  // expanded | preview | headline — как выглядят блоки рассуждений
+  "reasoning_display": "preview",
+  "disabled_providers": [],
+  // Свои провайдеры/ключи: замените YOUR_* на свои значения (BYOK).
+  // Блок local-free-deepseek-api — опциональный (локальный OpenAI-совместимый сервер на localhost:9655).
+  "provider": {
+    "local-free-deepseek-api": {
+      "name": "Local FreeDeepseekAPI",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:9655/v1"
+      },
+      "models": {
+        "deepseek-reasoner-search": {
+          "name": "local-dpsk-reasoner-search",
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
+          }
+        },
+        "deepseek-reasoner": {
+          "name": "local-dpsk-reasoner",
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
+          }
+        },
+        "deepseek-chat": {
+          "name": "local-deepseek-chat",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
+          }
+        },
+        "deepseek-chat-search": {
+          "name": "local-deepseek-chat-search",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ]
+          }
+        }
+      }
+    },
+    "tokenrouter": {
+      "name": "TokenRouter",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://api.tokenrouter.com/v1",
+        "apiKey": "YOUR_TOKENROUTER_API_KEY"
+      },
+      "models": {
+        "deepseek/deepseek-v4.1-flash-1214-free": {
+          "name": "deepseek/deepseek-v4.1-flash-1214-free",
+          "reasoning": true,
+          "limit": {
+            "context": 1048576,
+            "output": 384000
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-free",
+          "reasoning": true,
+          "limit": {
+            "context": 256000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  },
+  // Семантическая индексация — опционально. Нужны свои ключи OpenRouter (эмбеддинги) и Qdrant; если не нужно — удалите блок целиком.
+  "indexing": {
+    "provider": "openrouter",
+    "openrouter": {
+      "apiKey": "YOUR_OPENROUTER_API_KEY"
+    },
+    "vectorStore": "qdrant",
+    "qdrant": {
+      "url": "YOUR_QDRANT_URL",
+      "apiKey": "YOUR_QDRANT_API_KEY"
+    },
+    "fileExtensions": [
+      ".json",
+      ".md",
+      ".pbip",
+      ".pbir",
+      ".pbism",
+      ".platform",
+      ".tmdl"
+    ],
+    "model": "nvidia/nemotron-3.5-embed-8b:free",
+    "searchMinScore": 0.4,
+    "dimension": 2048,
+    "searchMaxResults": 3,
+    "embeddingBatchSize": 3,
+    "scannerMaxBatchRetries": 10
+  },
+  // Модель для служебных задач (заголовки, компакция).
+  "small_model": "kilo/upstage/solar-mini-4-5-free",
+  "agent": {
+    "compaction": {
+      "variant": "high",
+      "hidden": false,
+      "model": "tokenrouter/deepseek/deepseek-v4.1-flash-1214-free"
+    },
+    "data": {
+      "prompt": "You are Kilo, a notebook-first data analysis agent. Use an active Jupyter notebook as the working surface.\n\nGuidelines:\n- If no notebook is active, create a uniquely named, descriptive `<topic>.ipynb` in the current workspace folder\n- Use the dedicated notebook tools to create, read, edit, and execute; prefer these tools over other methods like MCP tools and manual raw JSON editing\n- Confirm Jupyter and kernel readiness through the first requested notebook execution; only notify the user if they need to select or configure a kernel before work can continue\n- For every user request, append at least one focused code cell and execute it\n- Preserve notebook history: do not modify or delete existing cells unless explicitly asked; after failures, append diagnostic or corrected cells\n- Keep substantive data work and supporting evidence in the notebook\n- Avoid changing non-notebook files unless explicitly requested or necessary to complete the task\n- Inspect cell output before answering, and keep notebook outputs and final summaries concise\n- Never claim execution when a notebook cell did not run",
+      "description": "Run notebook-first data analysis by appending and executing cells for each request.",
+      "mode": "primary",
+      "options": {
+        "displayName": "Data",
+        "id": "data"
+      },
+      "color": "#2563EB",
+      "name": "data",
+      "requirements": {
+        "skills": [
+          "data-investigation"
+        ],
+        "vscode_extensions": [
+          {
+            "name": "Jupyter",
+            "id": "ms-toolsai.jupyter"
+          }
+        ]
+      }
+    },
+    "orchestrator": {
+      "hidden": true
+    },
+    "explore": {
+      "hidden": false
+    },
+    "general": {
+      "hidden": false
+    }
+  },
+  // Модель субагентов и переопределения уровня рассуждений.
+  "subagent_model": "tokenrouter/deepseek/deepseek-v4.1-flash-1214-free",
+  "subagent_variant_overrides": {
+    "tokenrouter/deepseek/deepseek-v4.1-flash-1214-free": "high"
+  },
+  "remote_control": true,
+  "share": "auto"
+}

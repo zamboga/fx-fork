@@ -1,0 +1,6 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "fx_fee_RUB": 16,
+  "fx_fee_CNY": 16,
+  "deepseek_cost_peak_multiplier": 2
+}
