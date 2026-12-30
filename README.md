@@ -29,7 +29,7 @@
 
 ## План развития и ресёрч
 
-- [`workflow/fork_roadmap_2026_12_26/`](workflow/fork_roadmap_2026_12_26/) — папка задачи: контекст (`01_context/`), план (`02_plan/`), отчёты проверок (`reports/`), итог (`04_result/`).
+- [`workflow/fork_roadmap/`](workflow/fork_roadmap/) — папка задачи: контекст (`01_context/`), план (`02_plan/`), отчёты проверок (`reports/`), итог (`04_result/`).
 
 ## Что изменено в форке
 

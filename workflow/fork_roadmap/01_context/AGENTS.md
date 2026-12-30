@@ -1,4 +1,4 @@
-# AGENTS.md — индекс `01_context/` (`fork_roadmap_2026_12_26`)
+# AGENTS.md — индекс `01_context/` (`fork_roadmap`)
 
 ## Что здесь
 
